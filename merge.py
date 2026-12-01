@@ -10,8 +10,7 @@ import copy
 import requests
 
 SUBSCRIPTION_URLS = [
-    'https://gitlab.com/free9999/ipupdate/-/raw/master/backup/img/1/2/ipp/clash.meta2/2/config.yaml',
-    'https://www.67867867.xyz/Alvin9999/PAC/refs/heads/master/backup/img/1/2/ipp/clash.meta2/2/config.yaml',
+    'https://gitlab.com/free9999/ipupdate/-/raw/master/backup/img/1/2/ipp/clash.meta2/1/config.yaml',
 ]
 RULES_FILE = 'custom-rules.yaml'
 OUTPUT_FILE = os.path.join('docs', os.environ.get('OUTPUT_NAME', 'index.html'))

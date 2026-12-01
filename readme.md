@@ -11,7 +11,7 @@ https://chenzhenghua4996.github.io/clashrules/b6041168492a1af2.yaml
 ## 工作流程
 
 1. GitHub Actions 每 6 小时（或 push `custom-rules.yaml` / `merge.py` / `base.yaml` 时）运行 `merge.py`
-2. 从订阅源拉取最新节点（gitlab.com/free9999 主源，www.67867867.xyz 备用，base.yaml 兜底）
+2. 从 GitLab 订阅源拉取最新节点；若拉取失败则使用 `base.yaml` 兜底
 3. 合并 `custom-rules.yaml` 自定义分流规则
 4. 发布到 gh-pages
 
