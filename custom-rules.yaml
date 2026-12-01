@@ -1,6 +1,9 @@
 # Clash 订阅合并 - 自定义分流规则
 # 这些规则会被合并到原始订阅配置中
 # 优先级：从上到下，先匹配先生效
+#
+# 顺序要求：私有网络 IP → 域名规则（直连/代理）→ GEOIP,CN,DIRECT → MATCH,PROXY
+# GEOIP 和 MATCH 都是兜底规则，不能放在域名规则之前。
 
 rules:
   # === 私有网络/本地 直连 ===
@@ -97,19 +100,36 @@ rules:
   - DOMAIN-SUFFIX,12306.cn,DIRECT
   - DOMAIN-SUFFIX,unionpay.com,DIRECT
 
-  # === GeoIP 中国IP直连 ===
-  - GEOIP,CN,DIRECT
-
   # === moomoo 走代理 ===
   - DOMAIN-SUFFIX,moomoo.com,PROXY
 
-  # === 境外网站 走代理 ===
+  # === Google 全家桶 走代理 ===
+  # google.com 不包含 google.com.hk 等区域域名；浏览器页面依赖的
+  # googleusercontent.com、ggpht.com 等也必须显式走代理。
   - DOMAIN-SUFFIX,google.com,PROXY
+  - DOMAIN-SUFFIX,google.com.hk,PROXY
+  - DOMAIN-SUFFIX,google.com.tw,PROXY
+  - DOMAIN-SUFFIX,google.com.sg,PROXY
+  - DOMAIN-SUFFIX,google.co.jp,PROXY
+  - DOMAIN-SUFFIX,google.co.uk,PROXY
+  - DOMAIN-SUFFIX,googleusercontent.com,PROXY
   - DOMAIN-SUFFIX,googleapis.com,PROXY
+  - DOMAIN-SUFFIX,google.dev,PROXY
   - DOMAIN-SUFFIX,gstatic.com,PROXY
+  - DOMAIN-SUFFIX,ggpht.com,PROXY
+  - DOMAIN-SUFFIX,gvt1.com,PROXY
+  - DOMAIN-SUFFIX,gvt2.com,PROXY
+  - DOMAIN-SUFFIX,googletagmanager.com,PROXY
+  - DOMAIN-SUFFIX,googlesyndication.com,PROXY
+  - DOMAIN-SUFFIX,googleadservices.com,PROXY
+  - DOMAIN-SUFFIX,google-analytics.com,PROXY
   - DOMAIN-SUFFIX,youtube.com,PROXY
   - DOMAIN-SUFFIX,ytimg.com,PROXY
   - DOMAIN-SUFFIX,googlevideo.com,PROXY
+  - DOMAIN-SUFFIX,g.co,PROXY
+  - DOMAIN-SUFFIX,withgoogle.com,PROXY
+
+  # === 其他境外网站 走代理 ===
   - DOMAIN-SUFFIX,github.com,PROXY
   - DOMAIN-SUFFIX,githubusercontent.com,PROXY
   - DOMAIN-SUFFIX,githubassets.com,PROXY
@@ -118,6 +138,7 @@ rules:
   - DOMAIN-SUFFIX,twimg.com,PROXY
   - DOMAIN-SUFFIX,t.co,PROXY
   - DOMAIN-SUFFIX,facebook.com,PROXY
+  - DOMAIN-SUFFIX,fbcdn.net,PROXY
   - DOMAIN-SUFFIX,instagram.com,PROXY
   - DOMAIN-SUFFIX,whatsapp.com,PROXY
   - DOMAIN-SUFFIX,telegram.org,PROXY
@@ -136,3 +157,9 @@ rules:
   - DOMAIN-SUFFIX,cloudflare.com,PROXY
   - DOMAIN-SUFFIX,amazonaws.com,PROXY
   - DOMAIN-SUFFIX,openclaw.ai,PROXY
+
+  # === 兜底 1：未列出的国内 IP 直连 ===
+  - GEOIP,CN,DIRECT
+
+  # === 兜底 2：其余流量走代理 ===
+  - MATCH,PROXY

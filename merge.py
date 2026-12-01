@@ -1,8 +1,9 @@
 """
-订阅合并脚本 v3：
+订阅合并脚本 v4：
 - 自动从远程拉取原始订阅
 - 合并 custom-rules.yaml 自定义分流规则
 - 输出完整 Clash 配置
+- 保证 GEOIP,CN 在域名规则之后，MATCH 是最终兜底
 """
 import yaml
 import os
@@ -30,11 +31,14 @@ def fetch_subscription(url):
 
 def merge_config(base, custom_rules):
     config = copy.deepcopy(base)
-    
+
     proxy_group_name = None
     if config.get('proxy-groups'):
         proxy_group_name = config['proxy-groups'][0]['name']
-    
+
+    if not proxy_group_name:
+        raise RuntimeError('base 配置中没有 proxy-groups，无法替换 PROXY 占位符')
+
     final_rules = []
     for rule in custom_rules:
         if isinstance(rule, str):
@@ -44,7 +48,39 @@ def merge_config(base, custom_rules):
             final_rules.append(rule)
         else:
             final_rules.append(rule)
-    
+
+    # MATCH 是最终兜底；缺失时默认交给第一个策略组。即使规则文件中
+    # 存在 MATCH，也将它移动到最后，避免后面的规则永远无法命中。
+    match_rules = [
+        rule for rule in final_rules
+        if str(rule).strip().upper().startswith('MATCH')
+    ]
+    final_rules = [
+        rule for rule in final_rules
+        if not str(rule).strip().upper().startswith('MATCH')
+    ]
+    if match_rules:
+        fallback_rule = match_rules[-1]
+        if len(match_rules) > 1:
+            print(f"  [WARN] 发现 {len(match_rules)} 条 MATCH，仅保留最后一条作为兜底")
+    else:
+        fallback_rule = f'MATCH,{proxy_group_name}'
+        print(f"  [WARN] 自定义规则缺少 MATCH，已自动追加: {fallback_rule}")
+
+    # GEOIP,CN 需要解析 IP；放在域名规则之前可能让被污染的解析结果
+    # 提前命中 DIRECT。因此固定放在 MATCH 前。
+    geoip_cn_rules = [
+        rule for rule in final_rules
+        if str(rule).strip().upper().startswith('GEOIP,CN')
+    ]
+    final_rules = [
+        rule for rule in final_rules
+        if not str(rule).strip().upper().startswith('GEOIP,CN')
+    ]
+    if geoip_cn_rules:
+        final_rules.extend(geoip_cn_rules)
+    final_rules.append(fallback_rule)
+
     config['rules'] = final_rules
     return config
 
