@@ -167,14 +167,29 @@ rules:
 - DOMAIN-SUFFIX,ctrip.com,DIRECT
 - DOMAIN-SUFFIX,12306.cn,DIRECT
 - DOMAIN-SUFFIX,unionpay.com,DIRECT
-- GEOIP,CN,DIRECT
 - DOMAIN-SUFFIX,moomoo.com,🚀 节点选择
 - DOMAIN-SUFFIX,google.com,🚀 节点选择
+- DOMAIN-SUFFIX,google.com.hk,🚀 节点选择
+- DOMAIN-SUFFIX,google.com.tw,🚀 节点选择
+- DOMAIN-SUFFIX,google.com.sg,🚀 节点选择
+- DOMAIN-SUFFIX,google.co.jp,🚀 节点选择
+- DOMAIN-SUFFIX,google.co.uk,🚀 节点选择
+- DOMAIN-SUFFIX,googleusercontent.com,🚀 节点选择
 - DOMAIN-SUFFIX,googleapis.com,🚀 节点选择
+- DOMAIN-SUFFIX,google.dev,🚀 节点选择
 - DOMAIN-SUFFIX,gstatic.com,🚀 节点选择
+- DOMAIN-SUFFIX,ggpht.com,🚀 节点选择
+- DOMAIN-SUFFIX,gvt1.com,🚀 节点选择
+- DOMAIN-SUFFIX,gvt2.com,🚀 节点选择
+- DOMAIN-SUFFIX,googletagmanager.com,🚀 节点选择
+- DOMAIN-SUFFIX,googlesyndication.com,🚀 节点选择
+- DOMAIN-SUFFIX,googleadservices.com,🚀 节点选择
+- DOMAIN-SUFFIX,google-analytics.com,🚀 节点选择
 - DOMAIN-SUFFIX,youtube.com,🚀 节点选择
 - DOMAIN-SUFFIX,ytimg.com,🚀 节点选择
 - DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
+- DOMAIN-SUFFIX,g.co,🚀 节点选择
+- DOMAIN-SUFFIX,withgoogle.com,🚀 节点选择
 - DOMAIN-SUFFIX,github.com,🚀 节点选择
 - DOMAIN-SUFFIX,githubusercontent.com,🚀 节点选择
 - DOMAIN-SUFFIX,githubassets.com,🚀 节点选择
@@ -183,6 +198,7 @@ rules:
 - DOMAIN-SUFFIX,twimg.com,🚀 节点选择
 - DOMAIN-SUFFIX,t.co,🚀 节点选择
 - DOMAIN-SUFFIX,facebook.com,🚀 节点选择
+- DOMAIN-SUFFIX,fbcdn.net,🚀 节点选择
 - DOMAIN-SUFFIX,instagram.com,🚀 节点选择
 - DOMAIN-SUFFIX,whatsapp.com,🚀 节点选择
 - DOMAIN-SUFFIX,telegram.org,🚀 节点选择
@@ -201,3 +217,5 @@ rules:
 - DOMAIN-SUFFIX,cloudflare.com,🚀 节点选择
 - DOMAIN-SUFFIX,amazonaws.com,🚀 节点选择
 - DOMAIN-SUFFIX,openclaw.ai,🚀 节点选择
+- GEOIP,CN,DIRECT
+- MATCH,🚀 节点选择
